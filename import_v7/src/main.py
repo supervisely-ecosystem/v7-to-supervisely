@@ -4,8 +4,10 @@ import supervisely as sly
 
 import globals as g
 from converters import process_v7_dataset
-from safe_archive import extract_archive
+from safe_archive import extract_archive, guard_team_files_archives
 
+
+guard_team_files_archives()
 
 IMAGES_DIR = "images"
 RELEASES_DIR = "releases"
