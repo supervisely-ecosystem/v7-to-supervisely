@@ -4,7 +4,10 @@ import supervisely as sly
 
 import globals as g
 from converters import process_v7_dataset
+from safe_archive import extract_archive, guard_team_files_archives
 
+
+guard_team_files_archives()
 
 IMAGES_DIR = "images"
 RELEASES_DIR = "releases"
@@ -143,7 +146,8 @@ def _download_archive(remote_path: str) -> str:
     unpack_path = os.path.join(g.UNPACKED_DIR, file_name)
     sly.logger.debug(f"Will unpack archive to {unpack_path}.")
     try:
-        sly.fs.unpack_archive(save_path, unpack_path)
+        extract_archive(save_path, unpack_path)
+        sly.fs.remove_junk_from_dir(unpack_path)
     except Exception as e:
         raise RuntimeError(
             f"Can't unpack archive from {remote_path}. "
